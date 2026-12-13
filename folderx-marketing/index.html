@@ -1,23 +1,23 @@
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-MZ">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>FOLDER X — Organize pastas como nunca antes</title>
-    <meta name="description" content="FOLDER X v1.0.1: Templates prontos, organização inteligente e controlo total sobre as suas pastas no Windows. Transforme o caos em clareza.">
+    <title>FOLDER X — Modelos de pastas para Windows</title>
+    <meta name="description" content="Cria modelos de pastas e subpastas e aplica a mesma estrutura a novos projectos. Folder X é gratuito para Windows 10 e 11.">
     
     <!-- Open Graph / Social -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://folderx.danielpro.dev/">
-    <meta property="og:title" content="FOLDER X — Organize pastas como nunca antes">
-    <meta property="og:description" content="Templates prontos, organização inteligente e controlo total sobre as suas pastas no Windows.">
-    <meta property="og:image" content="https://folderx.danielpro.dev/assets/folderx-cover.svg">
+    <meta property="og:title" content="FOLDER X — Modelos de pastas para Windows">
+    <meta property="og:description" content="Cria modelos de pastas e subpastas e aplica a mesma estrutura a novos projectos. Folder X é gratuito para Windows 10 e 11.">
+    <meta property="og:image" content="https://folderx.danielpro.dev/assets/folderx-cristal.jpg">
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="FOLDER X — Organize pastas como nunca antes">
-    <meta name="twitter:description" content="Templates prontos, organização inteligente e controlo total sobre as suas pastas no Windows.">
-    <meta name="twitter:image" content="https://folderx.danielpro.dev/assets/folderx-cover.svg">
+    <meta name="twitter:title" content="FOLDER X — Modelos de pastas para Windows">
+    <meta name="twitter:description" content="Cria modelos de pastas e subpastas e aplica a mesma estrutura a novos projectos. Folder X é gratuito para Windows 10 e 11.">
+    <meta name="twitter:image" content="https://folderx.danielpro.dev/assets/folderx-cristal.jpg">
     
     <link rel="canonical" href="https://folderx.danielpro.dev/">
     <link rel="icon" href="/favicon.ico" sizes="any">
@@ -25,562 +25,125 @@
     <link rel="icon" type="image/png" href="/assets/favicon-32.png" sizes="32x32">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
-    
-    <script>
-    (function () {
-        var theme = localStorage.getItem('theme');
-        if (theme !== 'light' && theme !== 'dark') {
-            theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        }
-        window.__fxTheme = theme;
-        if (theme === 'dark') document.documentElement.classList.add('dark-theme');
-    })();
-    </script>
-    <link rel="stylesheet" href="css/style.css?v=balanced-templates">
+    <meta name="theme-color" content="#021916">
+    <link rel="preload" href="js/apoiar-fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/style.css?v=cristal1">
+    <script>try{if(localStorage.getItem('theme')==='light') document.documentElement.dataset.theme='light'}catch{}</script>
+    <script defer src="js/main.js?v=cristal1"></script>
+    <script data-accent="#15b58d" data-variant="free" src="js/apoiar.js?v=3.2.0" defer></script>
 </head>
-<body>
-    <script>
-    (function () {
-        if (window.__fxTheme === 'dark') {
-            document.documentElement.classList.add('dark-theme');
-            document.body.classList.add('dark-theme');
-        }
-    })();
-    </script>
-    <!-- Navigation -->
-    <nav class="nav">
-        <div class="container">
-            <a href="#" class="logo">
-                <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M8 11C8 9.34315 9.34315 8 11 8H16L19 12H33C34.6569 12 36 13.3431 36 15V31C36 32.6569 34.6569 34 33 34H11C9.34315 34 8 32.6569 8 31V11Z" fill="#14b8a6"/>
-                    <circle cx="28" cy="24" r="6" fill="#1a1a1a"/>
-                    <path d="M28 21V27M25 24H31" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
-                </svg>
-                <span class="logo-text">FOLDER<span class="logo-x">X</span></span>
-            </a>
-            <div class="nav-controls">
-                <span class="nav-apoiar" data-apoiar="nav"></span>
-                <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
-                    <svg class="theme-icon theme-light" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
-                        <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                    <svg class="theme-icon theme-dark" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </button>
-                <button class="lang-toggle" id="lang-toggle" aria-label="Toggle language">
-                    <span class="lang-pt active">PT</span>
-                    <span class="lang-divider">/</span>
-                    <span class="lang-en">EN</span>
-                </button>
-            </div>
-            <div class="nav-links">
-                <a href="#funcionalidades" data-en="Features">Funcionalidades</a>
-                <a href="#templates">Templates</a>
-                <a href="#download" class="nav-cta" data-en="Download">Descarregar</a>
-            </div>
-        </div>
-    </nav>
-
-    <!-- Hero Section -->
-    <section class="hero">
-        <canvas id="folder-canvas" class="hero-canvas"></canvas>
-        <div class="grain-overlay"></div>
-        <div class="container">
-            <div class="hero-grid">
-                <div class="hero-content">
-                    <div class="hero-badge" data-en="v1.0.1 — Windows Desktop">v1.0.1 — Windows Desktop</div>
-                    <h1 class="hero-title">
-                        <span data-en="From chaos to">Do caos à</span><br>
-                        <span class="gradient-text" data-en="absolute clarity">clareza absoluta</span>
-                    </h1>
-                    <p class="hero-subtitle" data-en="Ready-made templates. Intelligent organization. Batch renaming. Transform thousands of folders in seconds.">
-                        Templates prontos. Organização inteligente. Renomeação em massa.<br>
-                        Transforme milhares de pastas em segundos.
-                    </p>
-                    <div class="hero-ctas">
-                        <a href="#download" class="btn btn-primary">
-                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 3V15M12 15L8 11M12 15L16 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M3 15V18C3 19.6569 4.34315 21 6 21H18C19.6569 21 21 19.6569 21 18V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                            <span data-en="Download installer">Descarregar instalador</span>
-                        </a>
-                        <a href="#download" class="btn btn-secondary">
-                            <span data-en="Portable version">Versão portátil</span>
-                        </a>
-                    </div>
-                    <div class="hero-meta">
-                        <span data-en="Free">Gratuito</span> · Windows 10/11 · ~76 MB
-                    </div>
-                </div>
-                <div class="hero-canvas-wrapper">
-                    <!-- Canvas animation renders here (right side) -->
-                </div>
-            </div>
-        </div>
-        <div class="hero-gradient"></div>
-    </section>
-
-    <!-- Proof Strip -->
-    <section class="proof-strip">
-        <div class="container">
-            <div class="proof-items">
-                <div class="proof-item">
-                    <svg class="proof-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polyline points="20 6 9 17 4 12"/>
-                    </svg>
-                    <span data-en="100% Free">100% Gratuito</span>
-                </div>
-                <div class="proof-item">
-                    <svg class="proof-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/>
-                    </svg>
-                    <span data-en="Lightning Fast">Ultra Rápido</span>
-                </div>
-                <div class="proof-item">
-                    <svg class="proof-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
-                        <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                    </svg>
-                    <span data-en="Private & Secure">Privado & Seguro</span>
-                </div>
-                <div class="proof-item">
-                    <svg class="proof-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <line x1="22" y1="12" x2="2" y2="12"/>
-                        <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/>
-                        <line x1="6" y1="16" x2="6.01" y2="16"/>
-                        <line x1="10" y1="16" x2="10.01" y2="16"/>
-                    </svg>
-                    <span data-en="No Installation Required">Sem Instalação</span>
-                </div>
-                <div class="proof-item">
-                    <svg class="proof-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
-                        <rect x="7" y="7" width="3" height="9"/>
-                        <rect x="14" y="7" width="3" height="5"/>
-                    </svg>
-                    <span data-en="6 Templates Included">6 Templates Incluídos</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Features Section -->
-    <section id="funcionalidades" class="features">
-        <div class="container">
-            <div class="section-header">
-                <span class="section-tag">Funcionalidades</span>
-                <h2 class="section-title">Controlo total.<br>Zero esforço.</h2>
-            </div>
-            
-            <div class="features-grid">
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="8" y="14" width="32" height="26" rx="3" stroke="#14b8a6" stroke-width="2.5"/>
-                            <path d="M8 20H40" stroke="#14b8a6" stroke-width="2.5"/>
-                            <path d="M16 8L20 14H40" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
-                            <circle cx="32" cy="28" r="4" fill="#14b8a6"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Templates Prontos</h3>
-                    <p class="feature-desc">Academic, Design, Laravel, React, Office — ou crie os seus próprios. Estruturas perfeitas em um clique.</p>
-                </div>
-
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M12 24L20 32L36 16" stroke="#14b8a6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                            <circle cx="24" cy="24" r="18" stroke="#14b8a6" stroke-width="2.5"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Organizar por Regras</h3>
-                    <p class="feature-desc">Agrupe por extensão, data, tamanho ou padrões personalizados. Perfis guardados para reutilizar.</p>
-                </div>
-
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="10" y="10" width="14" height="14" rx="2" stroke="#14b8a6" stroke-width="2.5"/>
-                            <rect x="28" y="10" width="10" height="10" rx="2" stroke="#14b8a6" stroke-width="2.5"/>
-                            <rect x="10" y="28" width="10" height="10" rx="2" stroke="#14b8a6" stroke-width="2.5"/>
-                            <rect x="24" y="24" width="14" height="14" rx="2" stroke="#14b8a6" stroke-width="2.5"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Dividir & Aplanar</h3>
-                    <p class="feature-desc">Parta pastas grandes em lotes. Junte subpastas na raiz. Total flexibilidade.</p>
-                </div>
-
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8 14H28M8 24H32M8 34H24" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
-                            <path d="M36 14V34" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
-                            <text x="36" y="30" font-family="Outfit" font-size="14" fill="#14b8a6" text-anchor="middle" font-weight="700">01</text>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Renomear em Massa</h3>
-                    <p class="feature-desc">Prefixo, sufixo, substituição, numeração sequencial. Pré-visualização antes de aplicar.</p>
-                </div>
-
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="14" y="14" width="20" height="20" rx="2" stroke="#14b8a6" stroke-width="2.5"/>
-                            <rect x="18" y="18" width="20" height="20" rx="2" stroke="#14b8a6" stroke-width="2.5" stroke-dasharray="3 3"/>
-                            <path d="M22 26L26 30L34 22" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Duplicados & Vazias</h3>
-                    <p class="feature-desc">Encontre ficheiros repetidos e pastas sem conteúdo. Limpe o disco em segundos.</p>
-                </div>
-
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="24" cy="24" r="16" stroke="#14b8a6" stroke-width="2.5"/>
-                            <path d="M24 8V24L32 28" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Histórico & Desfazer</h3>
-                    <p class="feature-desc">Cada operação fica guardada. Reverta mudanças com um clique. Segurança total.</p>
-                </div>
-
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <rect x="10" y="16" width="28" height="20" rx="2" stroke="#14b8a6" stroke-width="2.5"/>
-                            <path d="M16 22H32M16 28H28" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
-                            <rect x="18" y="10" width="12" height="6" fill="#14b8a6"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Análise de Espaço</h3>
-                    <p class="feature-desc">Veja o que ocupa mais disco. Gráficos claros, decisões rápidas.</p>
-                </div>
-
-                <div class="feature-card reveal">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M24 8V24M24 40V24M24 24L14 18M24 24L34 18M24 24L14 30M24 24L34 30" stroke="#14b8a6" stroke-width="2.5" stroke-linecap="round"/>
-                            <circle cx="24" cy="24" r="3" fill="#14b8a6"/>
-                        </svg>
-                    </div>
-                    <h3 class="feature-title">Partilhar Templates</h3>
-                    <p class="feature-desc">Exporte e importe estruturas. Partilhe com a equipa ou receba templates da comunidade.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Templates Showcase -->
-    <section id="templates" class="templates">
-        <div class="container">
-            <div class="templates-header">
-                <div>
-                    <span class="section-tag">Templates incluídos</span>
-                    <h2 class="section-title">Estruturas que fazem sentido</h2>
-                    <p class="templates-intro">
-                        Seis templates prontos a usar. Cada um desenhado para um tipo de projeto específico — do trabalho académico a aplicações Laravel.
-                    </p>
-                </div>
-            </div>
-
-            <div class="templates-showcase">
-                <div class="template-preview reveal-left">
-                    <div class="template-badge academic">ACADEMIC</div>
-                    <div class="template-tree">
-                        <div class="tree-item">
-                            <span class="tree-icon">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V7Z" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            project
-                        </div>
-                        <div class="tree-item tree-sub">
-                            <span class="tree-icon">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V7Z" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            src
-                        </div>
-                        <div class="tree-item tree-sub2">
-                            <span class="tree-icon">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V7Z" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            components
-                        </div>
-                        <div class="tree-item tree-sub2">
-                            <span class="tree-icon">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V7Z" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            assets
-                        </div>
-                        <div class="tree-item tree-sub3">
-                            <span class="tree-icon">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V7Z" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            images
-                        </div>
-                        <div class="tree-item tree-sub3">
-                            <span class="tree-icon">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V7Z" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            css
-                        </div>
-                        <div class="tree-item tree-sub2">
-                            <span class="tree-icon">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V7Z" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            utils
-                        </div>
-                        <div class="tree-item tree-sub">
-                            <span class="tree-icon">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V7Z" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            public
-                        </div>
-                        <div class="tree-item tree-sub">
-                            <span class="tree-icon">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V7Z" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            docs
-                        </div>
-                        <div class="tree-item tree-sub">
-                            <span class="tree-icon">
-                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                    <path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V7Z" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
-                            </span>
-                            tests
-                        </div>
-                    </div>
-                </div>
-
-                <div class="template-cards">
-                    <button class="template-card reveal" data-template="academic" role="button" aria-label="Ver estrutura Academic Project">
-                        <div class="template-card-badge academic">ACADEMIC</div>
-                        <h3>Academic Project</h3>
-                        <p>12 pastas · 0 ficheiros</p>
-                        <small>Estrutura para trabalho académico</small>
-                    </button>
-                    <button class="template-card reveal" data-template="design" role="button" aria-label="Ver estrutura Design Project">
-                        <div class="template-card-badge design">DESIGN</div>
-                        <h3>Design Project</h3>
-                        <p>11 pastas · 0 ficheiros</p>
-                        <small>Estrutura para projetos de design</small>
-                    </button>
-                    <button class="template-card reveal" data-template="laravel" role="button" aria-label="Ver estrutura Laravel Project">
-                        <div class="template-card-badge dev">DEV</div>
-                        <h3>Laravel Project</h3>
-                        <p>18 pastas · 0 ficheiros</p>
-                        <small>Estrutura Laravel framework</small>
-                    </button>
-                    <button class="template-card reveal" data-template="react" role="button" aria-label="Ver estrutura React Project">
-                        <div class="template-card-badge dev">DEV</div>
-                        <h3>React Project</h3>
-                        <p>14 pastas · 0 ficheiros</p>
-                        <small>Estrutura React application</small>
-                    </button>
-                    <button class="template-card reveal" data-template="office" role="button" aria-label="Ver estrutura Office Documents">
-                        <div class="template-card-badge office">OFFICE</div>
-                        <h3>Office Documents</h3>
-                        <p>9 pastas · 0 ficheiros</p>
-                        <small>Organização geral de escritório</small>
-                    </button>
-                    <button class="template-card reveal" data-template="web" role="button" aria-label="Ver estrutura Web Development">
-                        <div class="template-card-badge dev">DEV</div>
-                        <h3>Web Development</h3>
-                        <p>13 pastas · 0 ficheiros</p>
-                        <small>Estrutura para projetos web</small>
-                    </button>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Screenshots Gallery -->
-    <section class="gallery">
-        <div class="container">
-            <div class="gallery-grid">
-                <div class="gallery-item reveal-up">
-                    <img src="shots/01-templates-dark.webp" alt="Interface de templates do FOLDER X em modo escuro" loading="lazy">
-                    <div class="gallery-caption">Interface principal — Templates</div>
-                </div>
-                <div class="gallery-item reveal-up">
-                    <img src="shots/02-folder-tree.webp" alt="Estrutura de pastas hierárquica" loading="lazy">
-                    <div class="gallery-caption">Estrutura de Pastas</div>
-                </div>
-                <div class="gallery-item reveal-up">
-                    <img src="shots/03-outras-funcs.webp" alt="Outras funcionalidades organizacionais" loading="lazy">
-                    <div class="gallery-caption">Outras Funcionalidades</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Download Section -->
-    <section id="download" class="download">
-        <div class="container">
-            <div class="download-box">
-                <div class="download-content">
-                    <span class="download-tag">v1.0.1 — Release Estável</span>
-                    <h2 class="download-title">Pronto para organizar?</h2>
-                    <p class="download-desc">
-                        Gratuito para Windows 10 e 11. Instalador de ~76 MB ou versão portátil. Sem registos, sem subscrições.
-                    </p>
-                    <div class="download-buttons">
-                        <a href="download/FOLDER%20X-Setup-1.0.1.exe" class="btn btn-primary btn-lg" download>
-                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M12 3V15M12 15L8 11M12 15L16 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M3 15V18C3 19.6569 4.34315 21 6 21H18C19.6569 21 21 19.6569 21 18V15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                            Descarregar instalador
-                            <small>FOLDER X-Setup-1.0.1.exe</small>
-                        </a>
-                        <a href="download/FOLDER%20X-1.0.1-portable.exe" class="btn btn-secondary btn-lg" download>
-                            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="4" y="6" width="16" height="12" rx="2" stroke="currentColor" stroke-width="2"/>
-                                <path d="M8 10H16M8 14H13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                            Versão portátil
-                            <small>FOLDER X-1.0.1-portable.exe</small>
-                        </a>
-                    </div>
-                    <div class="download-meta">
-                        <span class="download-meta-item">
-                            <svg class="download-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            Windows 10/11 64-bit
-                        </span>
-                        <span class="download-meta-item">
-                            <svg class="download-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M21 15V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H5C4.46957 21 3.96086 20.7893 3.58579 20.4142C3.21071 20.0391 3 19.5304 3 19V15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M7 10L12 15L17 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                                <path d="M12 15V3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                            </svg>
-                            ~76 MB
-                        </span>
-                        <span class="download-meta-item">
-                            <svg class="download-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <rect x="5" y="11" width="14" height="10" rx="2" stroke="currentColor" stroke-width="2"/>
-                                <path d="M12 11V7M12 7C12 5.89543 11.1046 5 10 5H9C7.89543 5 7 5.89543 7 7V11M12 7C12 5.89543 12.8954 5 14 5H15C16.1046 5 17 5.89543 17 7V11" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                            </svg>
-                            Sem instalação de bloatware
-                        </span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <!-- Template Modal -->
-    <div id="templateModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-        <div class="modal-backdrop" aria-hidden="true"></div>
-        <div class="modal-container">
-            <div class="modal-header">
-                <h2 id="modalTitle" class="modal-title"></h2>
-                <button class="modal-close" aria-label="Fechar modal" type="button">
-                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-                    </svg>
-                </button>
-            </div>
-            <div class="modal-body">
-                <div id="modalTree" class="modal-tree"></div>
-            </div>
-        </div>
-    </div>
-
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-brand">
-                    <div class="logo">
-                        <svg class="logo-icon" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <path d="M8 11C8 9.34315 9.34315 8 11 8H16L19 12H33C34.6569 12 36 13.3431 36 15V31C36 32.6569 34.6569 34 33 34H11C9.34315 34 8 32.6569 8 31V11Z" fill="#14b8a6"/>
-                            <circle cx="28" cy="24" r="6" fill="#1a1a1a"/>
-                            <path d="M28 21V27M25 24H31" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
-                        </svg>
-                        <span class="logo-text">FOLDER<span class="logo-x">X</span></span>
-                    </div>
-                    <p class="footer-tagline">Templates. Organização. Controlo.</p>
-                    <div class="footer-apoiar" data-apoiar style="margin-top:14px"></div>
-                </div>
-                <div class="footer-links">
-                    <div class="footer-col">
-                        <h4>Produto</h4>
-                        <a href="#funcionalidades">Funcionalidades</a>
-                        <a href="#templates">Templates</a>
-                        <a href="#download">Download</a>
-                    </div>
-                    <div class="footer-col">
-                        <h4>Suporte</h4>
-                        <a href="mailto:support@danielpro.dev">Email</a>
-                        <a href="https://danielpro.dev">Portfolio</a>
-                    </div>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 FOLDER X v1.0.1 — Desenvolvido por <a href="https://danielpro.dev" target="_blank" rel="noopener">DanielPro</a></p>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Template Modal -->
-    <div class="template-modal" id="template-modal">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <button class="modal-close" aria-label="Fechar modal">&times;</button>
-            <div class="modal-header">
-                <div class="modal-badge" id="modal-badge">ACADEMIC</div>
-                <h2 id="modal-title">Academic Project</h2>
-                <p id="modal-description">Estrutura para trabalho académico completo</p>
-            </div>
-            <div class="modal-body">
-                <div class="modal-tree" id="modal-tree">
-                    <!-- Dynamic folder tree will be injected here -->
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button class="btn btn-secondary modal-btn-close" data-en="Close">Fechar</button>
-                <button class="btn btn-primary" id="modal-btn-generate" data-en="Generate template">Gerar template</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Toast Notification -->
-    <div class="toast" id="toast">
-        <svg class="toast-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <polyline points="20 6 9 17 4 12"/>
-        </svg>
-        <span class="toast-message" data-en="Template generated!">Template gerado!</span>
-    </div>
-
-    <script data-accent="#14b8a6" data-variant="free" src="js/apoiar.js?v=3.0.0" data-theme="default-light" defer></script>
-    <script src="js/main.js?v=589cd6fa"></script>
+<body id="inicio">
+<a class="skip" href="#principal"><span data-en="Skip to content">Saltar para o conteúdo</span></a>
+<header class="wrap">
+  <a class="brand" href="#inicio" aria-label="Folder X"><svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 28V6Q2 2 6 2H16L21 8H34Q38 8 38 12V28Q38 32 34 32H6Q2 32 2 28Z"/><path d="M21 14v12M15 20h12"/></svg>FOLDER X</a>
+  <nav id="nav"><a href="#templates"><span data-en="Templates">Modelos</span></a><a href="#funcionalidades"><span data-en="How it works">Como funciona</span></a><a class="btn" href="#download"><span data-en="Download">Descarregar</span></a></nav>
+  <div class="prefs"><span data-apoiar="nav"></span><button id="lang" type="button">EN</button><button id="theme" type="button"></button>
+    <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </div>
+</header>
+<main id="principal">
+ <section class="hero wrap">
+   <div class="lead">
+    <h1><span data-en="Create once.">Cria uma vez.</span><br><em><span data-en="Apply it">Aplica onde</span><br><span data-en="anywhere.">quiseres.</span></em></h1>
+    <p><span data-en="Save your folders and subfolders as a template and reuse the same structure in every project.">Guarda a tua estrutura de pastas e subpastas como modelo e reutiliza-a em cada projecto.</span></p>
+    <div class="actions"><a href="download/FOLDER%20X-Setup-1.0.1.exe" download class="btn"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 2l7-1v6H0zm8-1 8-1v7H8zM0 8h7v7l-7-1zm8 0h8v8l-8-1z"/></svg><span data-en="Download">Descarregar</span></a><a href="download/FOLDER%20X-1.0.1-portable.exe" download class="plain"><span data-en="Portable version">Versão portátil</span></a></div>
+    <small><span data-en="Free for Windows 10 and 11">Gratuito para Windows 10 e 11</span> · 64 bits · v1.0.1</small>
+   </div>
+   <figure id="crystal-demo">
+    <svg class="diagram" viewBox="0 0 670 670" fill="none" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <linearGradient id="glass" x1="0" y1="0" x2=".92" y2="1"><stop stop-color="#9dffd8"/><stop offset=".15" stop-color="#37eaac"/><stop offset=".38" stop-color="#18be87"/><stop offset=".72" stop-color="#009465"/><stop offset="1" stop-color="#41f4af"/></linearGradient>
+  <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#effff8"/><stop offset=".55" stop-color="#68e9b2"/><stop offset="1" stop-color="#c4fff0"/></linearGradient>
+  <linearGradient id="sheen" x2=".85" y2="1"><stop stop-color="#f7fffb" stop-opacity=".45"/><stop offset="1" stop-color="#f7fffb" stop-opacity="0"/></linearGradient>
+  <linearGradient id="base"><stop stop-color="#008858"/><stop offset=".2" stop-color="#00482f"/><stop offset=".55" stop-color="#08aa7b"/><stop offset=".81" stop-color="#002e25"/><stop offset="1" stop-color="#21d699"/></linearGradient>
+  <linearGradient id="spine" x2=".8" y2="1"><stop stop-color="#edfff8"/><stop offset="1" stop-color="#2aeda5"/></linearGradient>
+  <linearGradient id="plate" x2="1" y2=".25"><stop stop-color="#056947"/><stop offset=".5" stop-color="#03362b"/><stop offset="1" stop-color="#058361"/></linearGradient>
+  <g id="crystal">
+  <path d="M6 77V15Q6 5 16 5H49C59 5 57 17 68 17H104Q114 17 114 27V79Q114 87 105 87H16Q6 87 6 77" fill="url(#spine)" stroke="#8affe0" stroke-width="2"/>
+  <path d="M13 72V24Q13 20 20 20H97Q104 20 104 27V76Z" fill="#effffc" opacity=".54"/>
+  <path d="M109 22L119 29V82L108 90Z" fill="#12b17d"/>
+  <path id="face" d="M1 76V14Q1 7 10 7H43C53 7 51 20 63 20H99Q110 20 110 31V81Q110 90 100 90H13Q1 90 1 76Z" fill="url(#glass)" stroke="url(#rim)" stroke-width="2.7"/>
+  <path d="M5 73V16Q5 11 11 11H43C52 11 50 24 63 24H99Q106 24 106 32V58" fill="none" stroke="#fff" opacity=".48" stroke-width="1.5"/>
+  <path d="M5 75Q5 86 15 86H98Q105 86 105 80" fill="none" stroke="#9afddb" stroke-width="2" opacity=".7"/>
+  <path d="M3 22V76Q3 87 16 87H26L73 22Z" fill="url(#sheen)"/>
+</g><g id="board">
+ <path d="M-232 11H142L230-59V-46L161 22Q155 30 130 30H-215Q-232 30-232 18Z" fill="url(#base)" stroke="#64ffbe"/>
+ <path d="M-155-67H216Q240-67 228-54L158 13Q151 20 132 20H-215Q-241 20-228 7L-169-61Q-165-67-155-67Z" fill="url(#plate)" stroke="#67f9c6" stroke-width="1.6"/>
+ <path d="M-137 -66l-70 85M-100 -66l-70 85M-63 -66l-70 85M-26 -66l-70 85M11 -66l-70 85M48 -66l-70 85M85 -66l-70 85M122 -66l-70 85M159 -66l-70 85M196 -66l-70 85M-181-46H218M-199-25H196M-217-4H174" stroke="#8cffdd" stroke-width=".9" opacity=".26"/>
+ <path d="M-224 18H133Q150 18 158 11L228-53" stroke="#a6ffe0" fill="none" stroke-width="2"/>
+</g><g id="structure">
+ <g transform="translate(0 310) rotate(4)"><use href="#board"/></g>
+ <path class="branch s1" pathLength="1" d="M0 95V122Q0 136-20 136H-80Q-101 136-101 156V177M0 95V122Q0 136 20 136H80Q101 136 101 156V177"/>
+ <path class="branch s3" pathLength="1" d="M-101 202V225Q-101 233-115 233H-142Q-158 233-158 246V267M-101 202V225Q-101 233-87 233H-60Q-44 233-44 246V267"/>
+ <g transform="translate(0 53) scale(1.15)"><g class="bud s0"><g transform="translate(-58 -46) skewY(4)"><use href="#crystal"/><path d="M56 38V71M40 54H72" stroke="#ecfff9" stroke-width="8" stroke-linecap="round"/></g></g></g><g transform="translate(-101 180) scale(0.81)"><g class="bud s2"><g transform="translate(-58 -46) skewY(4)"><use href="#crystal"/></g></g></g><g transform="translate(101 180) scale(0.81)"><g class="bud s2"><g transform="translate(-58 -46) skewY(4)"><use href="#crystal"/></g></g></g><g transform="translate(-158 275) scale(0.64)"><g class="bud s4"><g transform="translate(-58 -46) skewY(4)"><use href="#crystal"/></g></g></g><g transform="translate(-44 275) scale(0.64)"><g class="bud s4"><g transform="translate(-58 -46) skewY(4)"><use href="#crystal"/></g></g></g>
+ </g>
+ </defs>
+ <text x="335" y="28" data-en="Project template">Modelo de projecto</text>
+ <path class="branch s5" pathLength="1" d="M264 377v12q0 18-18 18h-81q-20 0-20 20v15m-10-10 10 11 10-11M406 386v3q0 18 18 18h81q20 0 20 20v15m-10-10 10 11 10-11"/>
+ <g class="origin"><g transform="translate(335 46)">
+ <g transform="translate(0 310) rotate(4)"><use href="#board"/></g>
+ <path class="branch s1" pathLength="1" d="M0 95V122Q0 136-20 136H-80Q-101 136-101 156V177M0 95V122Q0 136 20 136H80Q101 136 101 156V177"/>
+ <path class="branch s3" pathLength="1" d="M-101 202V225Q-101 233-115 233H-142Q-158 233-158 246V267M-101 202V225Q-101 233-87 233H-60Q-44 233-44 246V267"/>
+ <g transform="translate(0 53) scale(1.15)"><g class="bud s0"><g transform="translate(-58 -46) skewY(4)"><use href="#crystal"/><path d="M56 38V71M40 54H72" stroke="#ecfff9" stroke-width="8" stroke-linecap="round"/></g></g></g><g transform="translate(-101 180) scale(0.81)"><g class="bud s2"><g transform="translate(-58 -46) skewY(4)"><use href="#crystal"/></g></g></g><g transform="translate(101 180) scale(0.81)"><g class="bud s2"><g transform="translate(-58 -46) skewY(4)"><use href="#crystal"/></g></g></g><g transform="translate(-158 275) scale(0.64)"><g class="bud s4"><g transform="translate(-58 -46) skewY(4)"><use href="#crystal"/></g></g></g><g transform="translate(-44 275) scale(0.64)"><g class="bud s4"><g transform="translate(-58 -46) skewY(4)"><use href="#crystal"/></g></g></g>
+ </g></g>
+ <g class="replica"><use href="#structure" transform="translate(145 452) scale(.53)"/><use href="#structure" transform="translate(525 452) scale(.53)"/></g>
+ <text x="145" y="661" data-en="Project A">Projecto A</text><text x="525" y="661" data-en="Project B">Projecto B</text>
+</svg>
+    <figcaption class="sr"><span data-en="A template with folders and subfolders is applied to projects A and B.">Um modelo com pastas e subpastas é aplicado aos projectos A e B.</span></figcaption>
+    <button id="play" type="button"></button>
+   </figure>
+ </section>
+ <section id="templates" class="band">
+  <div class="wrap">
+   <p class="eyebrow"><span data-en="01 / Templates">01 / Modelos</span></p>
+   <h2><span data-en="Every project has">Cada projecto tem</span> <em><span data-en="its own structure.">a sua estrutura.</span></em></h2>
+   <p class="intro"><span data-en="Choose a template and name the main folder. The ZIP contains only the empty folders shown in the preview.">Escolhe um modelo e dá um nome à pasta principal. O ZIP contém apenas as pastas vazias que vês na pré-visualização.</span></p>
+   <div class="studio">
+     <div class="choices" id="choices" role="group" aria-label="Modelos"></div>
+     <div class="preview">
+       <div class="preview-head"><strong><span data-en="Folder structure">Estrutura de pastas</span></strong><span id="count"></span></div>
+       <div id="tree"></div>
+     </div>
+     <form id="custom">
+      <h3 id="model"></h3><p id="use"></p>
+      <label for="root"><span data-en="Main folder name">Nome da pasta principal</span></label>
+      <input id="root" type="text" required maxlength="64" autocomplete="off" spellcheck="false" value="Projecto A" aria-describedby="issue">
+      <div id="issue" role="status"></div>
+      <button class="btn" type="submit"><span data-en="Download ZIP">Descarregar ZIP</span> <span aria-hidden="true">↓</span></button>
+      <small><span data-en="To build your own templates, use the Windows app.">Para criar os teus próprios modelos, usa a aplicação para Windows.</span></small>
+     </form>
+   </div>
+  </div>
+ </section>
+ <section class="wrap band" id="funcionalidades">
+  <p class="eyebrow"><span data-en="02 / How it works">02 / Como funciona</span></p>
+  <h2><span data-en="From template">Do modelo</span> <em><span data-en="to project.">ao projecto.</span></em></h2>
+  <div class="walk">
+   <div id="steps"><button type="button" aria-pressed="true" aria-controls="scene"><span class="num">01</span><span><strong><span data-en="Choose or create a template">Escolhe ou cria um modelo</span></strong><span class="hint"><span data-en="Start with one of six templates or build a structure from scratch in Folder X.">Parte de um dos seis modelos ou define uma estrutura de raiz no Folder X.</span></span></span></button>
+   <button type="button" aria-pressed="false" aria-controls="scene"><span class="num">02</span><span><strong><span data-en="Set up subfolders">Define as subpastas</span></strong><span class="hint"><span data-en="Arrange subfolders by project stage and save the hierarchy for later.">Agrupa as subpastas por etapas do trabalho e guarda a hierarquia para voltar a usá-la.</span></span></span></button>
+   <button type="button" aria-pressed="false" aria-controls="scene"><span class="num">03</span><span><strong><span data-en="Apply it anywhere">Aplica onde quiseres</span></strong><span class="hint"><span data-en="Choose a destination folder. Repeat for another project or client to keep the same structure.">Escolhe a pasta de destino. Repete para outro projecto ou cliente e mantém a mesma estrutura.</span></span></span></button></div>
+   <div class="screen" id="scene">
+    <button class="shot" type="button" data-index="0"><img src="shots/01-templates-dark.webp" alt="Modelos do Folder X" loading="lazy"><span><span data-en="Enlarge">Ampliar</span> ↗</span></button>
+    <button class="shot" type="button" data-index="1" hidden><img src="shots/02-folder-tree.webp" alt="Estrutura de pastas" loading="lazy"><span><span data-en="Enlarge">Ampliar</span> ↗</span></button>
+    <div id="destinations" hidden><div class="dest-label"><span data-en="Example destinations">Exemplo de aplicação</span></div><div class="copies"></div></div>
+   </div>
+  </div>
+  <details id="extras">
+   <summary><span data-en="More Folder X tools">Outras ferramentas do Folder X</span></summary>
+   <div class="extra-body"><div><h3><span data-en="Rule-based organisation">Organização por regras</span></h3><p><span data-en="Group by type or date, split into batches or flatten subfolders.">Agrupa por tipo ou data, divide em lotes ou reúne o conteúdo das subpastas.</span></p><h3><span data-en="Batch renaming">Renomeação em lote</span></h3><p><span data-en="Add prefixes, suffixes or numbers and preview the new names.">Adiciona prefixos, sufixos ou números e pré-visualiza os novos nomes.</span></p><h3><span data-en="Storage and history">Espaço e histórico</span></h3><p><span data-en="Find duplicates and empty folders, analyse disk space and use history to undo operations.">Localiza duplicados e pastas vazias, analisa o espaço em disco e consulta o histórico para desfazer operações.</span></p></div>
+   <button class="shot" type="button" data-index="2"><img src="shots/03-outras-funcs.webp" alt="Outras ferramentas" loading="lazy"><span><span data-en="Enlarge">Ampliar</span> ↗</span></button></div>
+  </details>
+ </section>
+ <section id="download" class="band"><div class="wrap final">
+   <div><p class="eyebrow">03 / WINDOWS 10 + 11 · 64 BITS</p><h2><span data-en="Get Folder X">Leva o Folder X</span><br><em><span data-en="for your PC.">para o teu PC.</span></em></h2><p><span data-en="Free. No account or subscription required.">Gratuito. Sem registo ou subscrição.</span></p></div>
+   <div class="options">
+   <a href="download/FOLDER%20X-Setup-1.0.1.exe" download><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M0 2l7-1v6H0zm8-1 8-1v7H8zM0 8h7v7l-7-1zm8 0h8v8l-8-1z"/></svg><span><strong><span data-en="Installer">Instalador</span></strong><small><span data-en="Install on the PC you use every day.">Instala no computador que usas todos os dias.</span></small></span><b>↓</b></a>
+   <a href="download/FOLDER%20X-1.0.1-portable.exe" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="5" y="8" width="14" height="14" rx="3"/><path d="M8 8V2h8v6M10 17h4"/></svg><span><strong><span data-en="Portable version">Versão portátil</span></strong><small><span data-en="Run directly, without installation.">Abre directamente, sem instalar.</span></small></span><b>↓</b></a>
+   <small>Folder X v1.0.1 · <span data-en="Choose just one version.">Escolhe apenas uma versão.</span></small>
+   </div>
+ </div></section>
+</main>
+<footer><div class="wrap"><a class="brand" href="#inicio" aria-label="Folder X"><svg viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M2 28V6Q2 2 6 2H16L21 8H34Q38 8 38 12V28Q38 32 34 32H6Q2 32 2 28Z"/><path d="M21 14v12M15 20h12"/></svg>FOLDER X</a><small>© 2026 <a href="https://danielpro.dev/">DanielPro ↗</a></small><a href="mailto:support@danielpro.dev"><span data-en="Support">Suporte</span></a><span data-apoiar="link"></span><a href="#inicio"><span data-en="Top">Topo</span> ↑</a></div></footer>
+<dialog id="viewer"><button id="close">×</button><img alt=""></dialog>
 </body>
 </html>

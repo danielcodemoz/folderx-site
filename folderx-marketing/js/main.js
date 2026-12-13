@@ -1,739 +1,197 @@
-// FOLDER X — Interactive Features + Canvas Hero Animation
-// Continuous chaos→order→drift→chaos animation loop
+(function(){
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const html = document.documentElement;
+  const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
+  const save = (key,value) => { try { localStorage.setItem(key,value); } catch {} };
+  let english = read("lang") === "en";
+  const t = (pt,en) => english ? en : pt;
+  const templates = [
+    [["project",0],["src",1],["chapters",2],["bibliography",2],["images",2],["data",2],["docs",1],["references",1],["presentations",1],["notes",1],["drafts",1],["final",1]],
+    [["project",0],["assets",1],["images",2],["vectors",2],["fonts",2],["mockups",1],["branding",1],["ui-designs",1],["exports",1],["presentations",1],["references",1]],
+    [["project",0],["app",1],["Models",2],["Controllers",2],["Middleware",2],["resources",1],["views",2],["css",2],["js",2],["routes",1],["database",1],["migrations",2],["seeders",2],["public",1],["storage",1],["tests",1],["config",1],["vendor",1]],
+    [["project",0],["src",1],["components",2],["hooks",2],["context",2],["pages",2],["utils",2],["assets",2],["styles",2],["public",1],["tests",1],["config",1],["build",1],["node_modules",1]],
+    [["project",0],["documents",1],["spreadsheets",1],["presentations",1],["reports",1],["templates",1],["archive",1],["inbox",1],["drafts",1],["final",1]],
+    [["project",0],["src",1],["components",2],["pages",2],["styles",2],["scripts",2],["assets",1],["images",2],["fonts",2],["public",1],["tests",1],["docs",1],["config",1]]
+  ];
+  const names = [["Académico","Academic"],["Design","Design"],["Laravel","Laravel"],["React","React"],["Escritório","Office"],["Web","Web"]];
+  const uses = [
+    ["Dá um lugar aos capítulos, à bibliografia e à apresentação de cada trabalho.","Keep chapters, references and presentations together for each assignment."],
+    ["Separa os recursos, as propostas e as exportações de cada cliente.","Keep assets, mockups and exports separate for every client."],
+    ["Prepara as pastas para controladores, vistas e migrações de um projecto Laravel.","Set up folders for controllers, views and migrations in a Laravel project."],
+    ["Começa com uma estrutura para componentes, páginas e testes em React.","Start with folders for React components, pages and tests."],
+    ["Separa relatórios, folhas de cálculo e apresentações por projecto.","Keep reports, spreadsheets and presentations separate in each project."],
+    ["Prepara uma estrutura para páginas, estilos, imagens e scripts.","Set up a structure for pages, styles, images and scripts."]
+  ];
+  const svg = (path,fill="none") => `<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="${fill}" aria-hidden="true"><path d="${path}"/></svg>`;
+  const folder = svg("M2 6Q2 4 4 4H9L12 7H20Q22 7 22 9V18Q22 20 20 20H4Q2 20 2 18Z");
+  let selected = 1;
+  const fields = [...document.querySelectorAll("[data-en]")].map(node => [node,node.textContent]);
+  const root = $("root");
+  const originalDescription = document.querySelector('meta[name="description"]').content;
 
-(function() {
-    'use strict';
-    
-    // ===================================
-    // CANVAS HERO ANIMATION
-    // Chaos → Order folder animation
-    // ===================================
-    
-    class FolderCanvas {
-        constructor(canvasId) {
-            this.canvas = document.getElementById(canvasId);
-            if (!this.canvas) return;
-            
-            this.ctx = this.canvas.getContext('2d');
-            this.folders = [];
-            this.files = [];
-            this.phase = 'chaos'; // chaos → organizing → organized → drift-back → repeat
-            this.phaseTimer = 0;
-            this.phaseDuration = {
-                chaos: 3000,
-                organizing: 2000,
-                organized: 3000,
-                driftBack: 2000
-            };
-            
-            this.resize();
-            this.init();
-            this.animate();
-            
-            window.addEventListener('resize', () => {
-                this.resize();
-                this.calculateOrganizedPositions();
-            });
-        }
-        
-        resize() {
-            const rect = this.canvas.getBoundingClientRect();
-            this.canvas.width = rect.width * window.devicePixelRatio;
-            this.canvas.height = rect.height * window.devicePixelRatio;
-            this.ctx.scale(window.devicePixelRatio, window.devicePixelRatio);
-            this.width = rect.width;
-            this.height = rect.height;
-        }
-        
-        init() {
-            const isDark = document.body.classList.contains('dark-theme');
-            const colors = isDark 
-                ? ['#14b8a6', '#2dd4bf', '#5eead4', '#0d9488']
-                : ['#14b8a6', '#2dd4bf', '#0d9488', '#5eead4'];
-            
-            this.folders = [];
-            this.files = [];
-            
-            // Create folders
-            for (let i = 0; i < 12; i++) {
-                this.folders.push({
-                    x: Math.random() * this.width,
-                    y: Math.random() * this.height,
-                    vx: (Math.random() - 0.5) * 2,
-                    vy: (Math.random() - 0.5) * 2,
-                    rotation: Math.random() * Math.PI * 2,
-                    rotationSpeed: (Math.random() - 0.5) * 0.02,
-                    size: 40 + Math.random() * 40,
-                    color: colors[Math.floor(Math.random() * colors.length)],
-                    opacity: 0.6 + Math.random() * 0.4,
-                    targetX: 0,
-                    targetY: 0,
-                    targetRotation: 0,
-                    chaosX: Math.random() * this.width,
-                    chaosY: Math.random() * this.height,
-                    chaosRotation: Math.random() * Math.PI * 2,
-                    label: ['Design', 'React', 'Academic', 'Laravel', 'Office', 'Docs', 'Assets', 'Utils', 'Tests', 'Config', 'Build', 'Dist'][i]
-                });
-            }
-            
-            // Create file dots
-            for (let i = 0; i < 30; i++) {
-                this.files.push({
-                    x: Math.random() * this.width,
-                    y: Math.random() * this.height,
-                    vx: (Math.random() - 0.5) * 1.5,
-                    vy: (Math.random() - 0.5) * 1.5,
-                    size: 4 + Math.random() * 6,
-                    opacity: 0.3 + Math.random() * 0.4,
-                    color: colors[Math.floor(Math.random() * colors.length)]
-                });
-            }
-            
-            this.calculateOrganizedPositions();
-        }
-        
-        calculateOrganizedPositions() {
-            const centerX = this.width / 2;
-            const centerY = this.height / 2;
-            const spacing = Math.min(this.width, this.height) * 0.15;
-            
-            // Tree structure positions
-            const positions = [
-                { x: 0, y: -spacing * 1.5 },      // Root
-                { x: -spacing, y: 0 },             // Left branch
-                { x: spacing, y: 0 },              // Right branch
-                { x: -spacing * 1.5, y: spacing },  // Left children
-                { x: -spacing * 0.5, y: spacing },
-                { x: spacing * 0.5, y: spacing },
-                { x: spacing * 1.5, y: spacing },
-                { x: -spacing, y: spacing * 2 },   // Bottom row
-                { x: 0, y: spacing * 2 },
-                { x: spacing, y: spacing * 2 },
-                { x: -spacing * 1.5, y: spacing * 2.5 },
-                { x: spacing * 1.5, y: spacing * 2.5 }
-            ];
-            
-            this.folders.forEach((folder, i) => {
-                if (i < positions.length) {
-                    folder.targetX = centerX + positions[i].x;
-                    folder.targetY = centerY + positions[i].y;
-                    folder.targetRotation = 0;
-                }
-            });
-        }
-        
-        updatePhase(deltaTime) {
-            this.phaseTimer += deltaTime;
-            
-            if (this.phase === 'chaos' && this.phaseTimer > this.phaseDuration.chaos) {
-                this.phase = 'organizing';
-                this.phaseTimer = 0;
-            } else if (this.phase === 'organizing' && this.phaseTimer > this.phaseDuration.organizing) {
-                this.phase = 'organized';
-                this.phaseTimer = 0;
-            } else if (this.phase === 'organized' && this.phaseTimer > this.phaseDuration.organized) {
-                this.phase = 'driftBack';
-                this.phaseTimer = 0;
-                // Save new chaos positions for next cycle
-                this.folders.forEach(folder => {
-                    folder.chaosX = Math.random() * this.width;
-                    folder.chaosY = Math.random() * this.height;
-                    folder.chaosRotation = Math.random() * Math.PI * 2;
-                });
-            } else if (this.phase === 'driftBack' && this.phaseTimer > this.phaseDuration.driftBack) {
-                this.phase = 'chaos';
-                this.phaseTimer = 0;
-            }
-        }
-        
-        drawFolder(folder) {
-            const ctx = this.ctx;
-            const isDark = document.body.classList.contains('dark-theme');
-            
-            ctx.save();
-            ctx.translate(folder.x, folder.y);
-            ctx.rotate(folder.rotation);
-            ctx.globalAlpha = folder.opacity;
-            
-            // Folder shape
-            const w = folder.size;
-            const h = folder.size * 0.7;
-            
-            // Shadow
-            if (isDark) {
-                ctx.shadowColor = folder.color;
-                ctx.shadowBlur = 20;
-            } else {
-                ctx.shadowColor = 'rgba(0, 0, 0, 0.2)';
-                ctx.shadowBlur = 10;
-            }
-            
-            // Folder body
-            ctx.fillStyle = folder.color;
-            ctx.beginPath();
-            ctx.roundRect(-w/2, -h/2, w, h, 4);
-            ctx.fill();
-            
-            // Folder tab
-            ctx.beginPath();
-            ctx.roundRect(-w/2, -h/2 - 8, w * 0.4, 8, 2);
-            ctx.fill();
-            
-            // Label (when organized)
-            if (this.phase === 'organized' && folder.size > 50) {
-                ctx.shadowBlur = 0;
-                ctx.fillStyle = isDark ? '#0a0a0a' : '#ffffff';
-                ctx.font = '10px Outfit, sans-serif';
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillText(folder.label.slice(0, 6), 0, 0);
-            }
-            
-            ctx.restore();
-        }
-        
-        drawFile(file) {
-            const ctx = this.ctx;
-            const isDark = document.body.classList.contains('dark-theme');
-            
-            ctx.save();
-            ctx.globalAlpha = file.opacity;
-            
-            if (isDark) {
-                ctx.shadowColor = file.color;
-                ctx.shadowBlur = 8;
-            }
-            
-            ctx.fillStyle = file.color;
-            ctx.beginPath();
-            ctx.arc(file.x, file.y, file.size, 0, Math.PI * 2);
-            ctx.fill();
-            
-            ctx.restore();
-        }
-        
-        drawConnections() {
-            if (this.phase !== 'organized') return;
-            
-            const ctx = this.ctx;
-            const isDark = document.body.classList.contains('dark-theme');
-            
-            ctx.save();
-            ctx.strokeStyle = isDark ? 'rgba(20, 184, 166, 0.3)' : 'rgba(20, 184, 166, 0.2)';
-            ctx.lineWidth = 2;
-            ctx.globalAlpha = 0.5;
-            
-            // Draw tree connections
-            const connections = [
-                [0, 1], [0, 2],          // Root to branches
-                [1, 3], [1, 4],          // Left branch
-                [2, 5], [2, 6],          // Right branch
-                [3, 7], [4, 8], [5, 9],  // To bottom row
-                [7, 10], [9, 11]         // Bottom connections
-            ];
-            
-            connections.forEach(([from, to]) => {
-                if (this.folders[from] && this.folders[to]) {
-                    ctx.beginPath();
-                    ctx.moveTo(this.folders[from].x, this.folders[from].y);
-                    ctx.lineTo(this.folders[to].x, this.folders[to].y);
-                    ctx.stroke();
-                }
-            });
-            
-            ctx.restore();
-        }
-        
-        animate() {
-            const deltaTime = 16;
-            
-            this.ctx.clearRect(0, 0, this.width, this.height);
-            
-            // Update phase (continuous loop)
-            this.updatePhase(deltaTime);
-            
-            // Update and draw files
-            this.files.forEach(file => {
-                if (this.phase === 'chaos') {
-                    file.x += file.vx;
-                    file.y += file.vy;
-                    
-                    if (file.x < 0 || file.x > this.width) file.vx *= -1;
-                    if (file.y < 0 || file.y > this.height) file.vy *= -1;
-                }
-                
-                this.drawFile(file);
-            });
-            
-            // Draw connections first (behind folders)
-            this.drawConnections();
-            
-            // Update and draw folders
-            this.folders.forEach(folder => {
-                if (this.phase === 'chaos') {
-                    // Chaotic movement
-                    folder.x += folder.vx;
-                    folder.y += folder.vy;
-                    folder.rotation += folder.rotationSpeed;
-                    
-                    // Bounce off edges
-                    if (folder.x < 0 || folder.x > this.width) folder.vx *= -1;
-                    if (folder.y < 0 || folder.y > this.height) folder.vy *= -1;
-                } else if (this.phase === 'organizing') {
-                    // Smooth transition to organized position
-                    const speed = 0.08;
-                    folder.x += (folder.targetX - folder.x) * speed;
-                    folder.y += (folder.targetY - folder.y) * speed;
-                    folder.rotation += (folder.targetRotation - folder.rotation) * speed;
-                } else if (this.phase === 'organized') {
-                    // Stay in organized position with gentle float
-                    const time = Date.now() * 0.001;
-                    folder.x = folder.targetX + Math.sin(time + folder.targetX) * 2;
-                    folder.y = folder.targetY + Math.cos(time + folder.targetY) * 2;
-                } else if (this.phase === 'driftBack') {
-                    // Drift back to new chaos positions
-                    const speed = 0.06;
-                    folder.x += (folder.chaosX - folder.x) * speed;
-                    folder.y += (folder.chaosY - folder.y) * speed;
-                    folder.rotation += (folder.chaosRotation - folder.rotation) * speed;
-                }
-                
-                this.drawFolder(folder);
-            });
-            
-            requestAnimationFrame(() => this.animate());
-        }
+  function row(label,level) {
+    const node = document.createElement("div");
+    node.className = "tree-row";
+    node.dataset.level = level;
+    node.innerHTML = folder;
+    const text = document.createElement("span");
+    text.textContent = label;
+    node.append(text);
+    return node;
+  }
+
+  function validate() {
+    const name = root.value.trim();
+    const bad = !name || name.length > 64 || name !== root.value || /[<>:"/\\|?*\x00-\x1f]|[.]$/.test(name) ||
+      /^(?:con|prn|aux|nul|com[1-9¹²³]|lpt[1-9¹²³])(?:\.|$)/i.test(name);
+    const msg = bad ? t("Usa um nome de pasta válido no Windows, sem espaços nas extremidades.","Use a valid Windows folder name without leading or trailing spaces.") : "";
+    root.setCustomValidity(msg);
+    $("issue").textContent = msg;
+    $("tree").firstElementChild.lastElementChild.textContent = name || "…";
+  }
+
+  function showModel(i) {
+    selected = i;
+    const paths = templates[i];
+    [...$("choices").children].forEach((btn,n) => btn.setAttribute("aria-pressed",String(n===i)));
+    $("model").textContent = t(...names[i]);
+    $("use").textContent = t(...uses[i]);
+    $("tree").replaceChildren(...paths.map(([name,level])=>row(name,level)));
+    $("tree").scrollTop = 0;
+    $("count").textContent = paths.length + t(" pastas"," folders");
+    validate();
+  }
+
+  // ZIP with directory records only. No access to the visitor's file system.
+  function makeZip(tree, name) {
+    const files = [], central = [], stack = [];
+    let offset = 0, indexSize = 0;
+    const encoder = new TextEncoder();
+    const u16 = n => [n & 255, (n >>> 8) & 255];
+    const u32 = n => [...u16(n), ...u16(n >>> 16)];
+    for (const [part,level] of tree) {
+      stack.length = level;
+      stack.push(level ? part : name);
+      const path = encoder.encode(stack.join("/") + "/");
+      // Version 2.0, UTF-8, stored, 1980-01-01, zero CRC and sizes.
+      const fields = [...u16(20), ...u16(0x800), ...u16(0), ...u16(0), ...u16(33),
+        ...u32(0), ...u32(0), ...u32(0), ...u16(path.length), ...u16(0)];
+      const header = Uint8Array.from([...u32(0x04034b50), ...fields]);
+      const entry = Uint8Array.from([...u32(0x02014b50), ...u16(20), ...fields,
+        ...u16(0), ...u16(0), ...u16(0), ...u32(16), ...u32(offset)]);
+      files.push(header,path);
+      central.push(entry,path);
+      offset += header.length + path.length;
+      indexSize += entry.length + path.length;
     }
-    
-    // ===================================
-    // THEME TOGGLE
-    // ===================================
-    
-    const initThemeToggle = () => {
-        const toggle = document.getElementById('theme-toggle');
-        if (!toggle) return;
-        
-        // Check saved preference or system preference
-        const savedTheme = localStorage.getItem('theme');
-        const systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        
-        const applyDark = (on) => {
-            document.body.classList.toggle('dark-theme', on);
-            document.documentElement.classList.toggle('dark-theme', on);
-        };
-        if (savedTheme === 'dark' || (!savedTheme && systemDark)) {
-            applyDark(true);
-        }
-        
-        toggle.addEventListener('click', () => {
-            const isDark = !document.body.classList.contains('dark-theme');
-            applyDark(isDark);
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-            
-            // Recreate canvas animation with new theme colors
-            if (window.folderCanvas) {
-                window.folderCanvas.init();
-            }
-        });
+    const end = Uint8Array.from([...u32(0x06054b50), ...u32(0), ...u16(tree.length),
+      ...u16(tree.length), ...u32(indexSize), ...u32(offset), ...u16(0)]);
+    return new Blob([...files,...central,end],{type:"application/zip"});
+  }
+  root.oninput = validate;
+  $("custom").onsubmit = event => {
+    event.preventDefault();
+    validate();
+    if (!root.reportValidity()) return;
+    const link = document.createElement("a");
+    const url = URL.createObjectURL(makeZip(templates[selected],root.value));
+    link.href = url;
+    link.download = root.value + ".zip";
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),30000);
+  };
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let auto = !reduced.matches;
+  const diagram = document.querySelector(".diagram");
+  function motion() {
+    diagram.classList.toggle("motion",auto);
+    $("play").innerHTML = auto ? svg("M8 4V20M16 4V20") : svg("M5 3L21 12L5 21Z","currentColor");
+    $("play").ariaLabel = $("play").title = auto ? t("Pausar animação","Pause animation") : t("Reproduzir animação","Play animation");
+  }
+  $("play").onclick = () => { auto = !auto; motion(); };
+  reduced.addEventListener("change",()=>{auto = !reduced.matches;motion();});
+  new IntersectionObserver(([entry]) => {
+    diagram.classList.toggle("offscreen",!entry.isIntersecting);
+  }).observe(diagram);
+
+  function theme(){
+    const light = html.dataset.theme === "light";
+    $("theme").innerHTML = light ? svg("M20 14A9 9 0 0 1 10 3A9 9 0 1 0 20 14Z") :
+      svg("M16 12a4 4 0 1 1-8 0 4 4 0 1 1 8 0M12 2V4M12 20V22M2 12H4M20 12H22M5 5l1 1M18 18l1 1M5 19l1-1M18 6l1-1");
+    $("theme").ariaLabel = $("theme").title = light ? t("Tema escuro","Dark theme") : t("Tema claro","Light theme");
+    document.querySelector('meta[name="theme-color"]').content = light ? "#f7fffc" : "#021714";
+  }
+  $("theme").onclick = () => {
+    html.dataset.theme = html.dataset.theme === "light" ? "dark" : "light";
+    save("theme",html.dataset.theme);
+    theme();
+  };
+
+  const screens = [...document.querySelectorAll("#scene > *")];
+  [...$("steps").children].forEach((button,i)=>{
+    button.onclick = () => {
+      [...$("steps").children].forEach((b,n)=>b.setAttribute("aria-pressed",String(i===n)));
+      screens.forEach((screen,n)=>screen.hidden = i!==n);
     };
-    
-    // ===================================
-    // LANGUAGE TOGGLE
-    // ===================================
-    
-    const initLanguageToggle = () => {
-        const toggle = document.getElementById('lang-toggle');
-        if (!toggle) return;
-        
-        const ptBtn = toggle.querySelector('.lang-pt');
-        const enBtn = toggle.querySelector('.lang-en');
-        let currentLang = localStorage.getItem('lang') || 'pt';
-        
-        const setLanguage = (lang) => {
-            currentLang = lang;
-            localStorage.setItem('lang', lang);
-            
-            ptBtn.classList.toggle('active', lang === 'pt');
-            enBtn.classList.toggle('active', lang === 'en');
-            
-            // Update all elements with data-en attribute
-            if (lang === 'en') {
-                document.querySelectorAll('[data-en]').forEach(el => {
-                    const enText = el.getAttribute('data-en');
-                    if (!el.hasAttribute('data-pt')) {
-                        el.setAttribute('data-pt', el.textContent.trim());
-                    }
-                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                        el.placeholder = enText;
-                    } else if (el.hasAttribute('content')) {
-                        el.setAttribute('content', enText);
-                    } else {
-                        el.textContent = enText;
-                    }
-                });
-            } else {
-                document.querySelectorAll('[data-pt]').forEach(el => {
-                    const ptText = el.getAttribute('data-pt');
-                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
-                        el.placeholder = ptText;
-                    } else if (el.hasAttribute('content')) {
-                        el.setAttribute('content', ptText);
-                    } else {
-                        el.textContent = ptText;
-                    }
-                });
-            }
-        };
-        
-        // Initialize with saved language
-        setLanguage(currentLang);
-        
-        toggle.addEventListener('click', () => {
-            setLanguage(currentLang === 'pt' ? 'en' : 'pt');
-        });
+  });
+  const viewer = $("viewer");
+  document.querySelectorAll(".shot").forEach(button=>{
+    button.onclick = () => {
+      const img = button.querySelector("img");
+      viewer.querySelector("img").src = img.src;
+      viewer.querySelector("img").alt = img.alt;
+      viewer.showModal();
     };
-    
-    // ===================================
-    // SCROLL REVEAL OBSERVER
-    // ===================================
-    
-    const revealElements = () => {
-        const reveals = document.querySelectorAll('.reveal, .reveal-left, .reveal-up');
-        
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    observer.unobserve(entry.target);
-                }
-            });
-        }, {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        });
-        
-        reveals.forEach(el => observer.observe(el));
-    };
-    
-    // ===================================
-    // SMOOTH SCROLL FOR ANCHOR LINKS
-    // ===================================
-    
-    const initSmoothScroll = () => {
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                const href = this.getAttribute('href');
-                if (href === '#') return;
-                
-                e.preventDefault();
-                const target = document.querySelector(href);
-                
-                if (target) {
-                    const navHeight = document.querySelector('.nav').offsetHeight;
-                    const targetPosition = target.offsetTop - navHeight - 20;
-                    
-                    window.scrollTo({
-                        top: targetPosition,
-                        behavior: 'smooth'
-                    });
-                }
-            });
-        });
-    };
-    
-    // ===================================
-    // NAVIGATION SCROLL BEHAVIOR
-    // ===================================
-    
-    const initNavScroll = () => {
-        const nav = document.querySelector('.nav');
-        let lastScroll = 0;
-        
-        window.addEventListener('scroll', () => {
-            const currentScroll = window.pageYOffset;
-            
-            if (currentScroll <= 0) {
-                nav.style.transform = 'translateY(0)';
-                return;
-            }
-            
-            if (currentScroll > lastScroll && currentScroll > 100) {
-                // Scroll down
-                nav.style.transform = 'translateY(-100%)';
-            } else {
-                // Scroll up
-                nav.style.transform = 'translateY(0)';
-            }
-            
-            lastScroll = currentScroll;
-        });
-    };
-    
-    // ===================================
-    // TEMPLATE MODAL
-    // ===================================
-    
-    const templateData = {
-        academic: {
-            title: 'Academic Project',
-            titleEn: 'Academic Project',
-            description: 'Estrutura para trabalho académico completo',
-            descriptionEn: 'Complete academic work structure',
-            badge: 'ACADEMIC',
-            tree: [
-                { name: 'project', level: 0, type: 'folder' },
-                { name: 'src', level: 1, type: 'folder' },
-                { name: 'chapters', level: 2, type: 'folder' },
-                { name: 'bibliography', level: 2, type: 'folder' },
-                { name: 'images', level: 2, type: 'folder' },
-                { name: 'data', level: 2, type: 'folder' },
-                { name: 'docs', level: 1, type: 'folder' },
-                { name: 'references', level: 1, type: 'folder' },
-                { name: 'presentations', level: 1, type: 'folder' },
-                { name: 'notes', level: 1, type: 'folder' },
-                { name: 'drafts', level: 1, type: 'folder' },
-                { name: 'final', level: 1, type: 'folder' }
-            ]
-        },
-        design: {
-            title: 'Design Project',
-            titleEn: 'Design Project',
-            description: 'Estrutura para projetos de design',
-            descriptionEn: 'Design project structure',
-            badge: 'DESIGN',
-            tree: [
-                { name: 'project', level: 0, type: 'folder' },
-                { name: 'assets', level: 1, type: 'folder' },
-                { name: 'images', level: 2, type: 'folder' },
-                { name: 'vectors', level: 2, type: 'folder' },
-                { name: 'fonts', level: 2, type: 'folder' },
-                { name: 'mockups', level: 1, type: 'folder' },
-                { name: 'branding', level: 1, type: 'folder' },
-                { name: 'ui-designs', level: 1, type: 'folder' },
-                { name: 'exports', level: 1, type: 'folder' },
-                { name: 'presentations', level: 1, type: 'folder' },
-                { name: 'references', level: 1, type: 'folder' }
-            ]
-        },
-        laravel: {
-            title: 'Laravel Project',
-            titleEn: 'Laravel Project',
-            description: 'Estrutura Laravel framework',
-            descriptionEn: 'Laravel framework structure',
-            badge: 'DEV',
-            tree: [
-                { name: 'project', level: 0, type: 'folder' },
-                { name: 'app', level: 1, type: 'folder' },
-                { name: 'Models', level: 2, type: 'folder' },
-                { name: 'Controllers', level: 2, type: 'folder' },
-                { name: 'Middleware', level: 2, type: 'folder' },
-                { name: 'resources', level: 1, type: 'folder' },
-                { name: 'views', level: 2, type: 'folder' },
-                { name: 'css', level: 2, type: 'folder' },
-                { name: 'js', level: 2, type: 'folder' },
-                { name: 'routes', level: 1, type: 'folder' },
-                { name: 'database', level: 1, type: 'folder' },
-                { name: 'migrations', level: 2, type: 'folder' },
-                { name: 'seeders', level: 2, type: 'folder' },
-                { name: 'public', level: 1, type: 'folder' },
-                { name: 'storage', level: 1, type: 'folder' },
-                { name: 'tests', level: 1, type: 'folder' },
-                { name: 'config', level: 1, type: 'folder' },
-                { name: 'vendor', level: 1, type: 'folder' }
-            ]
-        },
-        react: {
-            title: 'React Project',
-            titleEn: 'React Project',
-            description: 'Estrutura React application',
-            descriptionEn: 'React application structure',
-            badge: 'DEV',
-            tree: [
-                { name: 'project', level: 0, type: 'folder' },
-                { name: 'src', level: 1, type: 'folder' },
-                { name: 'components', level: 2, type: 'folder' },
-                { name: 'hooks', level: 2, type: 'folder' },
-                { name: 'context', level: 2, type: 'folder' },
-                { name: 'pages', level: 2, type: 'folder' },
-                { name: 'utils', level: 2, type: 'folder' },
-                { name: 'assets', level: 2, type: 'folder' },
-                { name: 'styles', level: 2, type: 'folder' },
-                { name: 'public', level: 1, type: 'folder' },
-                { name: 'tests', level: 1, type: 'folder' },
-                { name: 'config', level: 1, type: 'folder' },
-                { name: 'build', level: 1, type: 'folder' },
-                { name: 'node_modules', level: 1, type: 'folder' }
-            ]
-        },
-        office: {
-            title: 'Office Documents',
-            titleEn: 'Office Documents',
-            description: 'Organização geral de escritório',
-            descriptionEn: 'General office organization',
-            badge: 'OFFICE',
-            tree: [
-                { name: 'project', level: 0, type: 'folder' },
-                { name: 'documents', level: 1, type: 'folder' },
-                { name: 'spreadsheets', level: 1, type: 'folder' },
-                { name: 'presentations', level: 1, type: 'folder' },
-                { name: 'reports', level: 1, type: 'folder' },
-                { name: 'templates', level: 1, type: 'folder' },
-                { name: 'archive', level: 1, type: 'folder' },
-                { name: 'inbox', level: 1, type: 'folder' },
-                { name: 'drafts', level: 1, type: 'folder' },
-                { name: 'final', level: 1, type: 'folder' }
-            ]
-        },
-        web: {
-            title: 'Web Development',
-            titleEn: 'Web Development',
-            description: 'Estrutura para projetos web',
-            descriptionEn: 'Web project structure',
-            badge: 'DEV',
-            tree: [
-                { name: 'project', level: 0, type: 'folder' },
-                { name: 'src', level: 1, type: 'folder' },
-                { name: 'components', level: 2, type: 'folder' },
-                { name: 'pages', level: 2, type: 'folder' },
-                { name: 'styles', level: 2, type: 'folder' },
-                { name: 'scripts', level: 2, type: 'folder' },
-                { name: 'assets', level: 1, type: 'folder' },
-                { name: 'images', level: 2, type: 'folder' },
-                { name: 'fonts', level: 2, type: 'folder' },
-                { name: 'public', level: 1, type: 'folder' },
-                { name: 'tests', level: 1, type: 'folder' },
-                { name: 'docs', level: 1, type: 'folder' },
-                { name: 'config', level: 1, type: 'folder' }
-            ]
-        }
-    };
-    
-    const initTemplateModals = () => {
-        const modal = document.getElementById('template-modal');
-        const modalOverlay = modal.querySelector('.modal-overlay');
-        const modalClose = modal.querySelector('.modal-close');
-        const modalBtnClose = modal.querySelector('.modal-btn-close');
-        const modalBtnGenerate = document.getElementById('modal-btn-generate');
-        const modalBadge = document.getElementById('modal-badge');
-        const modalTitle = document.getElementById('modal-title');
-        const modalDescription = document.getElementById('modal-description');
-        const modalTree = document.getElementById('modal-tree');
-        const templateCards = document.querySelectorAll('.template-card');
-        
-        const toast = document.getElementById('toast');
-        
-        const showToast = () => {
-            toast.classList.add('show');
-            setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3000);
-        };
-        
-        const openModal = (templateId) => {
-            const data = templateData[templateId];
-            if (!data) return;
-            
-            const currentLang = localStorage.getItem('lang') || 'pt';
-            
-            // Update modal content
-            modalBadge.textContent = data.badge;
-            modalBadge.className = 'modal-badge ' + (templateId === 'academic' ? 'academic' : templateId === 'office' ? 'office' : 'dev');
-            modalTitle.textContent = currentLang === 'en' ? data.titleEn : data.title;
-            modalDescription.textContent = currentLang === 'en' ? data.descriptionEn : data.description;
-            
-            // Build tree
-            modalTree.innerHTML = '';
-            data.tree.forEach(item => {
-                const div = document.createElement('div');
-                div.className = `modal-tree-item level-${item.level}`;
-                
-                const icon = document.createElement('span');
-                icon.className = 'modal-tree-icon';
-                icon.innerHTML = `
-                    <svg viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M3 7C3 5.89543 3.89543 5 5 5H9L11 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V7Z"/>
-                    </svg>
-                `;
-                
-                const name = document.createElement('span');
-                name.textContent = item.name;
-                
-                div.appendChild(icon);
-                div.appendChild(name);
-                modalTree.appendChild(div);
-            });
-            
-            // Show modal
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
-        };
-        
-        const closeModal = () => {
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-            
-            // Re-enable generate button
-            modalBtnGenerate.disabled = false;
-        };
-        
-        // Template card click handlers
-        templateCards.forEach(card => {
-            card.addEventListener('click', () => {
-                const templateId = card.getAttribute('data-template');
-                openModal(templateId);
-            });
-        });
-        
-        // Close modal handlers
-        modalOverlay.addEventListener('click', closeModal);
-        modalClose.addEventListener('click', closeModal);
-        modalBtnClose.addEventListener('click', closeModal);
-        
-        // Generate template handler
-        modalBtnGenerate.addEventListener('click', () => {
-            modalBtnGenerate.disabled = true;
-            
-            // Show toast
-            showToast();
-            
-            // Close modal after short delay
-            setTimeout(() => {
-                closeModal();
-            }, 1000);
-        });
-        
-        // Close modal on Escape key
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' && modal.classList.contains('active')) {
-                closeModal();
-            }
-        });
-    };
-    
-    // ===================================
-    // INIT ALL
-    // ===================================
-    
-    const init = () => {
-        initThemeToggle();
-        initLanguageToggle();
-        revealElements();
-        initSmoothScroll();
-        initNavScroll();
-        initTemplateModals();
-        
-        // Initialize canvas animation
-        window.folderCanvas = new FolderCanvas('folder-canvas');
-        
-        // Log version
-        console.log('%cFOLDER X v1.0.1 — WOW Canvas Edition', 'font-size: 20px; font-weight: bold; color: #14b8a6;');
-        console.log('%cWebsite by DanielPro', 'font-size: 12px; color: #6a6a6a;');
-    };
-    
-    // Run on DOM ready
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-    } else {
-        init();
-    }
+  });
+  viewer.onclick = e=>{ if(e.target.tagName!=="IMG") viewer.close(); };
+
+  const menu = $("menu"), nav = $("nav");
+  function setOpen(open){
+    menu.setAttribute("aria-expanded",String(open));
+    nav.classList.toggle("open",open);
+    if(open) nav.querySelector("a").focus();
+  }
+  menu.onclick = ()=>setOpen(!nav.classList.contains("open"));
+  document.addEventListener("keydown",e=>{
+    if(e.key==="Escape" && nav.classList.contains("open")){setOpen(false);menu.focus();}
+  });
+  document.addEventListener("click",e=>{if(!menu.contains(e.target)) setOpen(false);});
+  document.querySelector("header").addEventListener("focusout",e=>{
+    if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false);
+  });
+
+  function translate() {
+    html.lang = t("pt-MZ","en");
+    document.title = t("FOLDER X — Modelos de pastas para Windows","FOLDER X — Folder templates for Windows");
+    document.querySelector('meta[name="description"]').content = t(originalDescription,"Build reusable folder and subfolder templates for new projects. Free for Windows 10 and 11.");
+    fields.forEach(([node,pt])=>node.textContent=t(pt,node.dataset.en));
+    $("lang").textContent = t("EN","PT");
+    $("lang").ariaLabel = t("Switch to English","Mudar para português");
+    $("choices").ariaLabel = t("Modelos","Templates");
+    $("close").ariaLabel = viewer.ariaLabel = t("Fechar imagem","Close image");
+    document.querySelectorAll(".shot img").forEach((img,n)=>{
+      img.alt = t(...[["Modelos do Folder X","Folder X templates"],["Estrutura de pastas","Folder structure"],["Outras ferramentas","Other tools"]][n]);
+    });
+    $("choices").replaceChildren(...names.map((pair,i)=>{
+      const button = document.createElement("button");
+      button.innerHTML = folder + t(...pair) + '<b aria-hidden="true">↗</b>';
+      button.onclick = () => showModel(i);
+      return button;
+    }));
+    if(["Projecto A","Project A"].includes(root.value))root.value = t("Projecto A","Project A");
+    document.querySelector(".copies").replaceChildren(...["A","B"].map(letter=>{
+      const copy=document.createElement("div");
+      copy.append(row(t("Projecto ","Project ")+letter,0),row("src",1),row("components",2),row("assets",2),row("public",1));
+      return copy;
+    }));
+    showModel(selected);
+    theme();
+    motion();
+  }
+  $("lang").onclick = () => { english = !english; save("lang",t("pt","en"));translate(); };
+  translate();
 })();
