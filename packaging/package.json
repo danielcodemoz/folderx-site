@@ -1,0 +1,27 @@
+{
+  "name": "folder-x",
+  "description": "FOLDER X",
+  "version": "1.0.2",
+  "author": "DanielPro",
+  "build": {
+    "appId": "com.folderx.app",
+    "productName": "FOLDER X",
+    "compression": "maximum",
+    "electronVersion": "28.3.3",
+    "win": {
+      "icon": "folderx.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "installerHeader": "folderx-header.bmp",
+      "installerSidebar": "folderx-sidebar.bmp",
+      "uninstallerSidebar": "folderx-sidebar.bmp",
+      "allowToChangeInstallationDirectory": true,
+      "installerIcon": "folderx.ico",
+      "uninstallerIcon": "folderx.ico",
+      "installerHeaderIcon": "folderx.ico",
+      "artifactName": "FOLDER-X-Setup-1.0.2.exe"
+    }
+  }
+}
