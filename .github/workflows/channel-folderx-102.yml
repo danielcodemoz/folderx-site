@@ -1,0 +1,30 @@
+name: Verificar folderx 1.0.2
+on:
+  push:
+    branches: [codex/channel-folderx-102]
+permissions:
+  actions: read
+  contents: write
+jobs:
+  release:
+    if: github.repository == 'danielcodemoz/folderx-site' && github.actor == 'danielcodemoz'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: 4abd899bfc15b6ecb20eea567df2a2cddaa8d932
+      - name: Verify the tested packages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52972989508 --jq .head_sha)" = "ff4014f6c7cb07b6e3a84315e1d887bb8bb168bd"
+          test "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/52972989508 --jq .conclusion)" = success
+          gh run download 52972989508 -n setup -D products
+          echo 'caf17a47d723d72fd09c0689d74a1aa28418e6d2848d473683090ece45d77be0  products/FOLDER-X-Setup-1.0.2.exe' | sha256sum -c -
+          mkdir -p folderx-marketing/packages
+          cp products/FOLDER-X-Setup-1.0.2.exe folderx-marketing/packages/
+          git add -f folderx-marketing/packages/FOLDER-X-Setup-1.0.2.exe
+          git -c user.name=github-actions[bot] -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m "Adicionar instalador Windows 1.0.2 verificado"
+          git push origin HEAD:refs/heads/codex/channel-folderx-102-files
